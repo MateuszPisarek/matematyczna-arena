@@ -100,3 +100,5 @@ $('replay').onclick=()=>dialog('Zagrać ponownie?','Rozpocznie się nowy turniej
 $('heroArt').insertAdjacentHTML('beforeend',`<div class="heroAvatar" style="left:38px;top:270px;animation-delay:.4s">${avatar(4,280)}</div><div class="heroAvatar" style="left:235px;top:135px">${avatar(0,390)}</div><div class="heroAvatar" style="right:10px;top:325px;animation-delay:.8s">${avatar(1,270)}</div>`);updateSettings();
 document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});document.addEventListener('wheel',e=>{if(e.ctrlKey||screen==='game')e.preventDefault()},{passive:false});document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>{if(screen==='game')e.preventDefault()});
 </script></body></html>
+
+
