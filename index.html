@@ -279,8 +279,47 @@ button svg,button span{pointer-events:none}
 .compact #raceOverlay .raceFooter .sub{font-size:12px}
 .compact #raceOverlay .raceFooter button{min-height:36px;padding:5px 10px;font-size:14px}
 @media(max-height:480px){.compact #raceOverlay .raceCaption{margin-top:3px}.compact #raceOverlay .raceFooter .sub{display:none}.compact #raceOverlay .raceFooter{justify-content:flex-end}}
+
+/* Instrukcja gry: wyraźne kroki i osobna punktacja. */
+#dialog.helpOpen .modal{width:1280px;padding:34px 44px}
+#dialog.helpOpen h2{margin-bottom:20px}
+#howContent[hidden],#dialogText[hidden]{display:none!important}
+#howContent{font-size:27px;color:#e5f1ff;line-height:1.3}
+.helpSteps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.helpSteps li{display:flex;align-items:center;gap:18px;padding:14px 18px;border:1px solid #52739d;border-radius:16px;background:#172e52;min-width:0}
+.helpNumber{display:flex;align-items:center;justify-content:center;flex:0 0 46px;height:46px;border-radius:50%;background:#67e1e3;color:#0d2945;font-size:28px;font-weight:900}
+.helpSteps li div{min-width:0}
+.helpSteps strong{display:block;color:#fff;font-size:29px;margin-bottom:3px}
+.helpSteps span:not(.helpNumber){display:block;color:#d1e3f7}
+.helpScoring{margin-top:16px;padding:16px 20px;background:#263a57;border:2px solid #bba361;border-radius:17px}
+.helpScoring h3{color:#ffe082;font-size:30px;margin:0 0 7px}
+.helpScoring ul{margin:0;padding-left:1.2em;line-height:1.35}
+.helpScoring li+li{margin-top:4px}
+.helpScoring strong{color:#ffe082}
+.helpEnd{margin-top:13px;color:#a6e9ec;font-weight:800}
+#dialog.helpOpen .row{margin-top:16px}
+.compact #dialog.helpOpen .modal{width: min(100%,760px);padding:16px;touch-action:pan-y}
+.compact #dialog.helpOpen h2{margin-bottom:10px}
+.compact #howContent{font-size:16px;line-height:1.3}
+.compact .helpSteps{gap:7px}
+.compact .helpSteps li{gap:10px;padding:8px 10px;border-radius:11px}
+.compact .helpNumber{flex-basis:30px;height:30px;font-size:19px}
+.compact .helpSteps strong{font-size:17px;margin-bottom:2px}
+.compact .helpScoring{margin-top:9px;padding:9px 12px;border-radius:12px}
+.compact .helpScoring h3{font-size:19px;margin-bottom:4px}
+.compact .helpScoring li+li{margin-top:2px}
+.compact .helpEnd{margin-top:8px}
+.compact #dialog.helpOpen .row{margin-top:10px}
+@media (max-height:539px) and (min-width:600px){
+ .compact .helpSteps{flex-direction:row;flex-wrap:wrap;gap:6px}
+ .compact .helpSteps li{flex:1 1 43%}
+ .compact .helpScoring{margin-top:7px;padding:7px 10px}
+ .compact #howContent{font-size:14px}
+ .compact .helpSteps strong{font-size:16px}
+}
+
 </style></head><body><main id="stage">
-<section id="home" class="screen on"><div class="topline"><span class="brandLogo" role="img" aria-label="Licz, Odkrywaj, Działaj – logo autora"></span><div class="row"><button class="secondary small soundBtn">Dźwięk: wł.</button><button class="secondary small fullBtn">⛶ Pełny ekran</button></div></div><div class="homeHero"><div><div class="eyebrow">Turniej matematyczny • 2–6 drużyn</div><h1 class="homeTitle">MATEMATYCZNA<br><span>ARENA</span></h1><p class="homeSub">Mistrzowie mnożenia</p><p class="sub" style="margin-top:20px">Myśl szybko. Wybieraj mądrze. Zdobądź mistrzostwo!</p><div class="homeActions"><button class="primary" id="begin">▶ Rozpocznij grę</button><button class="secondary" id="how">Jak grać?</button></div></div><div class="heroArt" id="heroArt"><div class="orbit"></div><span class="spark" style="left:80px;top:100px">✦</span><span class="spark" style="right:20px;top:165px;animation-delay:.7s">✧</span><span class="spark" style="left:120px;bottom:100px;animation-delay:1s">✦</span><div class="heroMath" style="top:40px;left:280px">7 × 8</div><div class="heroMath" style="bottom:65px;right:25px;transform:rotate(8deg)">= 56!</div></div></div><div class="footer"><span>Tabliczka mnożenia • wiek 8–10 lat</span><span>Gra szkolna • działa offline</span></div></section>
+<section id="home" class="screen on"><div class="topline"><span class="brandLogo" role="img" aria-label="Licz, Odkrywaj, Działaj – logo autora"></span><div class="row"><button class="secondary small soundBtn">Dźwięk: wł.</button><button class="secondary small fullBtn">⛶ Pełny ekran</button></div></div><div class="homeHero"><div><div class="eyebrow">Turniej matematyczny • 2–6 drużyn</div><h1 class="homeTitle">MATEMATYCZNA<br><span>ARENA</span></h1><p class="homeSub">Mistrzowie mnożenia</p><p class="sub" style="margin-top:20px">Myśl szybko. Wybieraj mądrze. Zdobądź mistrzostwo!</p><div class="homeActions"><button class="primary" id="begin">▶ Rozpocznij grę</button><button class="secondary" id="how">Jak grać?</button></div></div><div class="heroArt" id="heroArt"><div class="orbit"></div><span class="spark" style="left:80px;top:100px">✦</span><span class="spark" style="right:20px;top:165px;animation-delay:.7s">✧</span><span class="spark" style="left:120px;bottom:100px;animation-delay:1s">✦</span><div class="heroMath" style="top:40px;left:280px">7 × 8</div><div class="heroMath" style="bottom:65px;right:25px;transform:rotate(8deg)">= 56!</div></div></div></section>
 <section id="setup" class="screen"><div class="topline"><span class="brand">Matematyczna Arena / 01</span><button class="secondary small fullBtn">⛶ Pełny ekran</button></div><div class="eyebrow">Ustawienia nauczyciela</div><h2 class="heading">Zaplanuj turniej</h2><div class="setupGrid"><div class="panel setting"><h3>1. Ile drużyn?</h3><div id="teamChoices" class="choices"></div></div><div class="panel setting"><h3>2. Ile rund?</h3><div id="roundChoices" class="choices"></div><div class="optionRow"><label for="customRounds">Własna liczba:</label><input id="customRounds" type="number" min="1" max="999" value="10" style="width:130px" aria-label="Własna liczba rund"></div></div><div class="panel setting"><h3>3. Czas na odpowiedź</h3><div id="timeChoices" class="choices"></div></div><div class="panel setting"><h3>4. Zakres mnożenia</h3><div id="rangeChoices" class="choices"></div><div id="tableChoices" class="tables" hidden></div></div><div class="panel setting" style="grid-column:span 2;display:flex;justify-content:space-between;align-items:center;padding:20px 32px"><div class="row"><label class="optionRow" style="margin:0"><input id="raceSetting" type="checkbox" checked> Wyścig po rundzie</label><label class="optionRow" style="margin:0"><input id="fxSetting" type="checkbox" checked> Dodatkowe animacje</label></div><button class="secondary small soundBtn">Dźwięk: wł.</button></div></div><p id="setupError" style="color:#ffcb98;font-size:25px;margin-top:14px;min-height:30px"></p><div class="footer"><button class="secondary" id="setupBack">← Menu</button><button class="primary" id="chooseTeams">Dalej: drużyny →</button></div></section>
 <section id="teams" class="screen"><div class="topline"><span class="brand">Matematyczna Arena / 02</span><span class="sub">Każda drużyna wybiera inną postać</span></div><div class="eyebrow">Wybór uczestników</div><h2 class="heading">Poznaj bohaterów areny</h2><div class="teamEdit"><div class="panel teamSlots" id="teamSlots"></div><div class="panel avatarPicker"><div class="nameLine"><label for="teamName">Nazwa drużyny:</label><input id="teamName" type="text" maxlength="24" autocomplete="off"><span class="sub" id="teamColorLabel"></span></div><div id="avatarGrid" class="avatarGrid"></div></div></div><div class="footer" style="padding-top:22px"><button class="secondary" id="teamsBack">← Ustawienia</button><button class="primary" id="present">Gotowe →</button></div></section>
 <section id="intro" class="screen"><div class="topline"><span class="brand">Matematyczna Arena / 03</span><button class="secondary small fullBtn">⛶ Pełny ekran</button></div><div class="eyebrow">Przedstawiamy zawodników</div><h2 class="heading">Drużyny, na pozycje!</h2><p class="sub" id="introInfo" style="margin-top:16px"></p><div id="presentation" class="presentation"></div><div class="presentAction"><button class="primary" id="startGame" style="font-size:45px;padding:25px 95px">▶ Start!</button></div><div class="footer"><button class="secondary" id="introBack">← Zmień drużyny</button><span>Stałe strefy odpowiedzi • jedno dotknięcie w rundzie</span></div></section>
@@ -289,7 +328,16 @@ button svg,button span{pointer-events:none}
 <section id="statistics" class="screen"><div class="topline"><span class="brand">Matematyczna Arena / statystyki</span><button class="secondary" id="statsBack">← Podsumowanie</button></div><h2 class="heading">Wyniki wszystkich drużyn</h2><p class="sub" id="statsInfo" style="margin-top:15px"></p><div class="panel" style="padding:25px;margin-top:30px"><table class="statsTable"><thead><tr><th>Drużyna / miejsce</th><th>Punkty</th><th>Poprawne</th><th>Błędne</th><th>Bez odpowiedzi</th><th>Śr. czas poprawnej</th><th>Najlepszy czas</th><th>Skuteczność</th><th>Najdłuższa seria</th></tr></thead><tbody id="statsBody"></tbody></table></div><div class="footer"><span>Skuteczność = poprawne / rozstrzygnięte rundy. Pominięte rundy nie są oceniane.</span></div></section>
 <div class="overlay" id="raceOverlay"><div class="modal raceModal"><div class="raceHeader"><h2>Wyścig mistrzów!</h2><span class="sub" id="raceTime"></span></div><div id="tracks"></div><p class="raceCaption" id="raceCaption"></p><div class="row raceFooter"><span class="sub">Pozycje wynikają z punktów</span><button class="secondary small" id="racePause">Ⅱ Pauza</button></div></div></div>
 <div class="overlay" id="teacherOverlay" style="z-index:20"><div class="modal"><h2>Ⅱ Przerwa na arenie</h2><p>Zegary zatrzymane. Czas przerwy nie wpływa na punkty.</p><div class="teacherGrid"><button class="primary" id="resume">▶ Wznów</button><button class="secondary" id="skip">Pomiń rundę</button><button class="secondary" id="finish">Zakończ turniej</button><button class="secondary" id="reset">Zresetuj grę</button><button class="secondary soundBtn">Dźwięk: wł.</button><button class="secondary fullBtn">⛶ Pełny ekran</button></div><div class="teacherSettings"><label class="optionRow"><input type="checkbox" id="teacherRace" checked> Wyścig po rundzie</label><label class="optionRow"><input type="checkbox" id="teacherFX" checked> Dodatkowe animacje</label><label style="grid-column:span 2;font-size:24px">Głośność <input id="volume" type="range" min="0" max="100" value="35"></label></div></div></div>
-<div class="overlay" id="dialog" style="z-index:30"><div class="modal" role="dialog" aria-modal="true"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div class="row" style="justify-content:flex-end"><button class="secondary" id="dialogCancel">Anuluj</button><button class="primary" id="dialogOK">OK</button></div></div></div>
+<div class="overlay" id="dialog" style="z-index:30"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div id="howContent" hidden>
+<ol class="helpSteps">
+<li><span class="helpNumber" aria-hidden="true">1</span><div><strong>Wybierz drużynę i bohatera</strong><span>Ustalcie drużyny i wybierzcie swoich bohaterów.</span></div></li>
+<li><span class="helpNumber" aria-hidden="true">2</span><div><strong>Zajmij swoją strefę</strong><span>Stań w kolorowej strefie swojej drużyny.</span></div></li>
+<li><span class="helpNumber" aria-hidden="true">3</span><div><strong>Przygotuj się do odpowiedzi</strong><span>Poczekaj na odliczanie: 3, 2, 1.</span></div></li>
+<li><span class="helpNumber" aria-hidden="true">4</span><div><strong>Wybierz poprawny wynik</strong><span>Dotknij jednego wyniku działania w swojej strefie.</span></div></li>
+</ol>
+<div class="helpScoring"><h3>Jak zdobywać punkty?</h3><ul><li>Najszybsza poprawna odpowiedź: <strong>100 punktów.</strong></li><li>Pozostałe poprawne odpowiedzi: punkty zależne od czasu.</li><li>Błędna odpowiedź: bez utraty punktów.</li></ul></div>
+<div class="helpEnd">Po każdej rundzie zobaczysz wynik. Powodzenia!</div>
+</div><div class="row" style="justify-content:flex-end"><button class="secondary" id="dialogCancel">Anuluj</button><button class="primary" id="dialogOK">OK</button></div></div></div>
 </main>
 <script>
 'use strict';
@@ -703,6 +751,9 @@ $$('.fullBtn').forEach(function (b) { return b.onclick = fullscreen; });
 ['fullscreenchange', 'webkitfullscreenchange', 'MSFullscreenChange'].forEach(function (event) { return document.addEventListener(event, function () { $$('.fullBtn').forEach(function (b) { return b.textContent = fullElement() ? '⛶ Opuść pełny ekran' : '⛶ Pełny ekran'; }); scheduleResize(); }); });
 function dialog(title, text, action, label) {
     if (label === void 0) { label = 'Potwierdź'; }
+    $('dialog').classList.remove('helpOpen');
+    $('howContent').hidden = true;
+    $('dialogText').hidden = false;
     $('dialogTitle').textContent = title;
     $('dialogText').textContent = text;
     confirmAction = action;
@@ -713,7 +764,13 @@ function dialog(title, text, action, label) {
 $('dialogCancel').onclick = function () { confirmAction = null; hideOverlay('dialog'); };
 $('dialogOK').onclick = function () { var fn = confirmAction; confirmAction = null; hideOverlay('dialog'); if (fn)
     fn(); };
-$('how').onclick = function () { return dialog('Jak grać?', '1. Wybierz drużyny i swoich bohaterów. 2. Stań w swojej kolorowej strefie. 3. Poczekaj na odliczanie 3, 2, 1 i wybierz jeden wynik działania. 4. Najszybsza poprawna odpowiedź daje 100 punktów, pozostałe poprawne – punkty proporcjonalne do czasu. Błędne odpowiedzi nie odejmują punktów. Po każdej rundzie zobaczysz wynik. Powodzenia!', null, 'Do gry!'); };
+$('how').onclick = function () {
+    dialog('Jak grać?', '', null, 'Do gry!');
+    $('dialog').classList.add('helpOpen');
+    $('dialogText').hidden = true;
+    $('howContent').hidden = false;
+    $('dialog').querySelector('.modal').scrollTop = 0;
+};
 // 5. Zegar fazowy: jeden monotoniczny zegar, bez czasu pauzy
 function phase(name, duration, now) {
     if (now === void 0) { now = performance.now(); }
