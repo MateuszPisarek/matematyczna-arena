@@ -127,7 +127,7 @@ button{touch-action:manipulation}
 .compact .runner{top:3px;gap:2px}
 .compact .runner .avatar{width:31px;height:31px}
 .compact .runner b{font-size:10px;padding:3px;border-radius:5px}
-.compact .raceCaption{margin-top:6px;font-size:12px!important}
+
 .compact .resultHead{margin-bottom:0}
 .compact .podium{height:auto;min-height:0;gap:5px;margin:5px 0;align-items:flex-end}
 .compact .podiumCard .avatar{width:clamp(35px,8vw,75px);height:clamp(35px,8vw,75px)}
@@ -246,39 +246,28 @@ button svg,button span{pointer-events:none}
  .stacked .homeHero>div,.stacked .teamSlots,.stacked .avatarPicker{flex-basis:100%}.stacked .teamCard,.stacked .presentCard{flex:1 1 46%}.stacked .rankPanel{flex-basis:100%}
 }
 
-/* Wyścig mistrzów: pełny ekran, elastyczne tory, bez zależności od przejść CSS. */
-#raceOverlay{padding:22px;overflow:hidden;background:#08182f;align-items:center;justify-content:center}
-#raceOverlay .raceModal{width:100%;height:100%;max-width:none;max-height:none;min-height:0;padding:24px 32px;display:flex;flex-direction:column;overflow:hidden}
-#raceOverlay .raceHeader{flex:0 0 auto;gap:12px;margin:0 0 12px;align-items:center;flex-wrap:wrap}
-#raceOverlay .raceHeader h2{margin:0;font-size:52px;line-height:1.05}
-#raceOverlay #raceTime{font-weight:800;white-space:nowrap}
-#raceOverlay #tracks{display:flex;flex-direction:column;flex:1 1 0;min-height:0;width:100%}
-#raceOverlay .track{height:auto;min-height:0;flex:1 1 0;margin:4px 0;border-radius:16px;position:relative;overflow:hidden;background:#1c3c63}
-#raceOverlay .laneName{left:12px;top:50%;transform:translateY(-50%);max-width:19%;width:19%;font-size:28px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#raceOverlay .laneRoute{left:25%;right:19%;top:0;bottom:0;border-left:3px solid #a9c9e8;border-right:4px dashed #f8d878;background:repeating-linear-gradient(90deg,transparent 0,transparent 9.5%,#668bb066 9.6%,#668bb066 10%)}
+/* Wyścig mistrzów – osobna, nieprzezroczysta plansza. Wymiary w jednostkach sceny.
+   Bez inset, flex/grid, clamp i pomiarów elementów skalowanych przez CSS zoom. */
+.screen,.overlay{top:0;right:0;bottom:0;left:0}
+#stage.raceActive #game{visibility:hidden;pointer-events:none}
+#raceOverlay{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:10;display:none;padding:0;overflow:hidden;background:#08182f;opacity:1;touch-action:manipulation}
+#raceOverlay.on{display:block}
+#raceOverlay .raceModal{position:absolute;display:block;max-width:none;max-height:none;min-height:0;margin:0;padding:0;border:2px solid #6688b3;border-radius:20px;background:#142b4d;background:linear-gradient(145deg,#203e68,#132849);overflow:hidden;box-shadow:none}
+#raceOverlay .raceHeader{position:absolute;display:block;margin:0;padding:0;overflow:hidden}
+#raceOverlay .raceHeader h2{position:absolute;left:0;top:0;margin:0;line-height:1.15;white-space:nowrap;color:#f4f8ff}
+#raceOverlay #raceTime{position:absolute;right:0;margin:0;font-weight:800;line-height:1.2;text-align:right;white-space:nowrap;color:#d1e3f7}
+#raceOverlay #tracks{position:absolute;display:block;margin:0;padding:0;overflow:hidden}
+#raceOverlay .track{position:absolute;left:0;right:0;width:auto;min-height:0;margin:0;padding:0;border-radius:12px;border:2px solid #57789d;background:#1c3c63;overflow:hidden}
+#raceOverlay .laneName{position:absolute;left:0;top:50%;transform:translateY(-50%);max-width:none;margin:0;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e5f1ff;z-index:2}
+#raceOverlay .laneRoute{position:absolute;top:0;bottom:0;right:auto;border-left:2px solid #a9c9e8;border-right:3px dashed #f8d878;background:repeating-linear-gradient(90deg,transparent 0,transparent 9.5%,#668bb066 9.6%,#668bb066 10%)}
 #raceOverlay .laneRoute:after{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px dashed #8ca9c077;pointer-events:none}
-#raceOverlay .runner{top:50%;left:0;transform:translate(-50%,-50%);transition:none!important;display:block;z-index:3;pointer-events:none}
-#raceOverlay .runner .avatar{display:block;width:88px;height:88px;overflow:visible}
-#raceOverlay .raceScore{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:13%;font-size:30px;font-weight:900;text-align:right;color:#ffe08c;white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums}
-#raceOverlay .raceCaption{flex:0 0 auto;margin:10px 0 0;font-size:22px;line-height:1.2}
-#raceOverlay .raceFooter{flex:0 0 auto;margin-top:8px;gap:8px;flex-wrap:nowrap;justify-content:space-between}
-#raceOverlay .raceFooter .sub{font-size:22px}
-#raceOverlay .raceFooter button{flex:none}
-.compact #raceOverlay{padding:6px}
-.compact #raceOverlay .raceModal{padding:10px 12px;border-radius:14px}
-.compact #raceOverlay .raceHeader{margin-bottom:4px;gap:4px 8px}
-.compact #raceOverlay .raceHeader h2{font-size:26px;font-size:clamp(20px,3.8vw,34px)}
-.compact #raceOverlay #raceTime{font-size:14px}
-.compact #raceOverlay .track{margin:2px 0;border-radius:9px}
-.compact #raceOverlay .laneName{left:5px;font-size:15px;font-size:clamp(12px,2.1vw,21px);width:20%;max-width:20%}
-.compact #raceOverlay .raceScore{right:5px;font-size:15px;font-size:clamp(12px,2.1vw,21px);width:17%}
-.compact #raceOverlay .laneRoute{left:28%;right:24%}
-.compact #raceOverlay .runner .avatar{width:44px;height:44px}
-.compact #raceOverlay .raceCaption{margin-top:5px;font-size:12px!important}
-.compact #raceOverlay .raceFooter{margin-top:4px}
-.compact #raceOverlay .raceFooter .sub{font-size:12px}
-.compact #raceOverlay .raceFooter button{min-height:36px;padding:5px 10px;font-size:14px}
-@media(max-height:480px){.compact #raceOverlay .raceCaption{margin-top:3px}.compact #raceOverlay .raceFooter .sub{display:none}.compact #raceOverlay .raceFooter{justify-content:flex-end}}
+#raceOverlay .runner{position:absolute;display:block;left:0;transform:none;transition:none!important;margin:0;z-index:3;pointer-events:none}
+#raceOverlay .runner .avatar{display:block;overflow:visible}
+#raceOverlay .raceScore{position:absolute;top:50%;transform:translateY(-50%);margin:0;font-weight:900;line-height:1.15;text-align:right;color:#ffe08c;white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums}
+#raceOverlay .raceCaption{position:absolute;margin:0;padding:0;line-height:1.22;color:#d1e3f7;overflow:hidden}
+#raceOverlay .raceFooter{position:absolute;display:block;margin:0;padding:0;overflow:visible}
+#raceOverlay .raceFooter .sub{display:block;line-height:1.2;margin:0}
+#raceOverlay .raceFooter button{position:absolute;right:0;top:0;margin:0;padding:0 10px;line-height:1.1;white-space:nowrap;box-shadow:none;border-radius:10px}
 
 /* Instrukcja gry: wyraźne kroki i osobna punktacja. */
 #dialog.helpOpen .modal{width:1280px;padding:34px 44px}
@@ -326,7 +315,7 @@ button svg,button span{pointer-events:none}
 <section id="game" class="screen game"><div class="gameTop"><div class="panel roundInfo"><div class="roundLabel" id="roundLabel">Runda 1 / 10</div><div class="progress"><div id="progressFill"></div></div><button id="pause" class="secondary small teacherBtn">Ⅱ Pauza / nauczyciel</button></div><div class="panel timerBox"><div class="eyebrow" style="font-size:19px;letter-spacing:2px">Czas rundy</div><div class="timerText" id="timerText">15,0 s</div><div class="timerTrack"><div class="timerFill" id="timerFill"></div></div></div><div class="panel rankPanel"><div class="rankHeader">KLASYFIKACJA • PUNKTY</div><div id="rankList" class="rankList"></div></div></div><div class="questionZone"><div id="questionLabel" class="questionLabel"></div><div id="question" class="question"></div><div id="message" class="message" aria-live="polite"></div></div><div id="teamBoard" class="teamBoard"></div><div class="gameBottom"><span class="brandLogo" role="img" aria-label="Licz, Odkrywaj, Działaj – logo autora"></span><span>Jedna odpowiedź na drużynę • liczy się poprawność i czas</span></div></section>
 <section id="results" class="screen"><div class="resultHead"><div><div class="eyebrow">Wielki finał • Matematyczna Arena</div><h2 class="heading">Brawo, mistrzowie!</h2><p id="resultInfo" class="sub" style="margin-top:8px"></p></div><button class="secondary small fullBtn">⛶ Pełny ekran</button></div><div class="podium" id="podium"></div><div id="allRank" class="allRank"></div><div id="awards" class="awards"></div><div class="resultActions"><button id="replay" class="primary">↻ Zagraj ponownie</button><button id="newGame" class="secondary">Nowa gra</button><button id="stats" class="secondary">Pokaż statystyki</button></div><div id="confetti" class="confetti"></div></section>
 <section id="statistics" class="screen"><div class="topline"><span class="brand">Matematyczna Arena / statystyki</span><button class="secondary" id="statsBack">← Podsumowanie</button></div><h2 class="heading">Wyniki wszystkich drużyn</h2><p class="sub" id="statsInfo" style="margin-top:15px"></p><div class="panel" style="padding:25px;margin-top:30px"><table class="statsTable"><thead><tr><th>Drużyna / miejsce</th><th>Punkty</th><th>Poprawne</th><th>Błędne</th><th>Bez odpowiedzi</th><th>Śr. czas poprawnej</th><th>Najlepszy czas</th><th>Skuteczność</th><th>Najdłuższa seria</th></tr></thead><tbody id="statsBody"></tbody></table></div><div class="footer"><span>Skuteczność = poprawne / rozstrzygnięte rundy. Pominięte rundy nie są oceniane.</span></div></section>
-<div class="overlay" id="raceOverlay"><div class="modal raceModal"><div class="raceHeader"><h2>Wyścig mistrzów!</h2><span class="sub" id="raceTime"></span></div><div id="tracks"></div><p class="raceCaption" id="raceCaption"></p><div class="row raceFooter"><span class="sub">Pozycje wynikają z punktów</span><button class="secondary small" id="racePause">Ⅱ Pauza</button></div></div></div>
+<div class="overlay" id="raceOverlay"><div class="raceModal"><div class="raceHeader"><h2>Wyścig mistrzów!</h2><span class="sub" id="raceTime"></span></div><div id="tracks"></div><p class="raceCaption" id="raceCaption"></p><div class="row raceFooter"><span class="sub">Pozycje wynikają z punktów</span><button class="secondary small" id="racePause">Ⅱ Pauza</button></div></div></div>
 <div class="overlay" id="teacherOverlay" style="z-index:20"><div class="modal"><h2>Ⅱ Przerwa na arenie</h2><p>Zegary zatrzymane. Czas przerwy nie wpływa na punkty.</p><div class="teacherGrid"><button class="primary" id="resume">▶ Wznów</button><button class="secondary" id="skip">Pomiń rundę</button><button class="secondary" id="finish">Zakończ turniej</button><button class="secondary" id="reset">Zresetuj grę</button><button class="secondary soundBtn">Dźwięk: wł.</button><button class="secondary fullBtn">⛶ Pełny ekran</button></div><div class="teacherSettings"><label class="optionRow"><input type="checkbox" id="teacherRace" checked> Wyścig po rundzie</label><label class="optionRow"><input type="checkbox" id="teacherFX" checked> Dodatkowe animacje</label><label style="grid-column:span 2;font-size:24px">Głośność <input id="volume" type="range" min="0" max="100" value="35"></label></div></div></div>
 <div class="overlay" id="dialog" style="z-index:30"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div id="howContent" hidden>
 <ol class="helpSteps">
@@ -646,10 +635,13 @@ if (window.visualViewport)
     window.visualViewport.addEventListener('resize', scheduleResize);
 resize();
 function show(id) { $$('.screen').forEach(function (el) { return el.classList.toggle('on', el.id === id); }); screen = id; $(id).scrollTop = 0; $(id).scrollLeft = 0; hideOverlay('raceOverlay'); hideOverlay('teacherOverlay'); hideOverlay('dialog'); $('confetti').innerHTML = ''; }
-function showOverlay(id) { $(id).classList.add('on'); var modal = $(id).querySelector('.modal'); if (modal)
-    modal.scrollTop = 0; }
+function showOverlay(id) {
+    if (id === 'raceOverlay') $('stage').classList.add('raceActive');
+    $(id).classList.add('on');
+    var modal = $(id).querySelector('.modal'); if (modal) modal.scrollTop = 0;
+}
 ;
-function hideOverlay(id) { $(id).classList.remove('on'); }
+function hideOverlay(id) { $(id).classList.remove('on'); if (id === 'raceOverlay') $('stage').classList.remove('raceActive'); }
 function buttonGroup(id, values, selected, change, label) {
     if (label === void 0) { label = function (x) { return x; }; }
     $(id).innerHTML = '';
@@ -885,21 +877,89 @@ function renderRank(animate, old) {
     if (animate && before !== after)
         tone('leader');
 }
-// Geometria w jednostkach sceny (nie w pikselach powiększonego ekranu).
+// Geometria wyścigu: wyliczana z logicznego rozmiaru sceny, bez odczytów
+// clientWidth/clientHeight elementów potomnych pod CSS zoom (różnice WebView).
 function layoutRace() {
-    if (!$('raceOverlay').classList.contains('on')) return;
-    var compact = $('stage').classList.contains('compact');
-    $$('#tracks .track').forEach(function (lane) {
-        var w = lane.clientWidth, h = lane.clientHeight;
-        if (!w || !h) return;
-        var route = lane.querySelector('.laneRoute');
-        var icon = lane.querySelector('.runner .avatar');
-        var size = Math.max(12, Math.floor(Math.min(h * .88, w * .17, compact ? 90 : 140)));
-        icon.style.width = size + 'px';
-        icon.style.height = size + 'px';
-        // Zostaw miejsce na całą postać, także na starcie i mecie.
-        route.style.left = Math.ceil(w * (compact ? .22 : .20) + size / 2 + 5) + 'px';
-        route.style.right = Math.ceil(w * (compact ? .19 : .14) + size / 2 + 5) + 'px';
+    var overlay = $('raceOverlay');
+    if (!overlay.classList.contains('on')) return;
+    var stage = $('stage');
+    var W = Math.floor(parseFloat(stage.style.width) || stage.clientWidth);
+    var H = Math.floor(parseFloat(stage.style.height) || stage.clientHeight);
+    var lanes = $$('#tracks .track'), n = lanes.length;
+    if (!W || !H || !n) return;
+    var narrow = W < 720, short = H < 480, compact = stage.classList.contains('compact');
+    var u = Math.min(W / 1000, H / 650, 1.8);
+    var pad = Math.max(4, Math.round(14 * u));
+    var inner = Math.max(5, Math.round(18 * u));
+    var mw = W - 2 * pad, mh = H - 2 * pad;
+    var contentW = mw - 4 - 2 * inner;
+    var contentH = mh - 4 - 2 * inner;
+    var title = Math.max(narrow && !short ? 22 : 17, Math.min(54, Math.floor(35 * u), Math.floor(contentW / (narrow ? 11 : 19))));
+    var time = Math.max(narrow && !short ? 13 : 11, Math.min(29, Math.floor(19 * u), Math.floor(contentW / (narrow ? 21 : 47))));
+    var small = Math.max(narrow && !short ? 12 : 10, Math.min(23, Math.floor(15 * u)));
+    var gap = Math.max(3, Math.round(8 * u));
+    var headerH = Math.ceil(title * 1.2 + (narrow ? time * 1.3 + gap : 0));
+    var captionH = Math.ceil(small * 1.25 * (narrow ? 2 : 1));
+    var footerH = Math.max(compact ? 44 : 28, Math.round(36 * u));
+    // Przy bardzo niskich ekranach priorytetem są tory i przycisk pauzy.
+    if (H < 270) captionH = 0;
+    var tracksH = Math.max(n * 8, contentH - headerH - captionH - footerH - gap * (captionH ? 3 : 2));
+    var tracksY = inner + headerH + gap;
+    var captionY = tracksY + tracksH + gap;
+    function box(el, x, y, w, h) {
+        el.style.left = x + 'px'; el.style.top = y + 'px';
+        el.style.width = Math.max(0, w) + 'px'; el.style.height = Math.max(0, h) + 'px';
+    }
+    box(overlay, 0, 0, W, H);
+    var panel = overlay.querySelector('.raceModal');
+    box(panel, pad, pad, mw, mh);
+    var header = overlay.querySelector('.raceHeader');
+    box(header, inner, inner, contentW, headerH);
+    var heading = header.querySelector('h2'), clock = $('raceTime');
+    heading.style.fontSize = title + 'px';
+    clock.style.fontSize = time + 'px';
+    clock.style.top = (narrow ? Math.ceil(title * 1.2 + gap) : Math.max(0, Math.round((title - time) / 2))) + 'px';
+    clock.style.left = narrow ? '0px' : 'auto';
+    clock.style.right = narrow ? 'auto' : '0px';
+    clock.style.textAlign = narrow ? 'left' : 'right';
+    box($('tracks'), inner, tracksY, contentW, tracksH);
+    var caption = $('raceCaption');
+    box(caption, inner, captionY, contentW, captionH);
+    caption.style.display = captionH ? 'block' : 'none';
+    caption.style.fontSize = small + 'px';
+    var footer = overlay.querySelector('.raceFooter');
+    box(footer, inner, inner + contentH - footerH, contentW, footerH);
+    var footText = footer.querySelector('.sub'), pause = $('racePause');
+    var pauseW = Math.min(contentW, Math.max(compact ? 94 : 76, Math.round(132 * u)));
+    footText.style.fontSize = small + 'px';
+    footText.style.display = short || contentW < 360 ? 'none' : 'block';
+    footText.style.width = Math.max(0, contentW - pauseW - gap) + 'px';
+    footText.style.paddingTop = Math.max(0, Math.floor((footerH - small * 1.2) / 2)) + 'px';
+    pause.style.width = pauseW + 'px'; pause.style.height = footerH + 'px';
+    pause.style.fontSize = Math.max(compact ? 14 : 12, Math.min(26, Math.round(17 * u))) + 'px';
+    var laneGap = Math.max(2, Math.round(5 * u));
+    var laneH = Math.floor((tracksH - (n - 1) * laneGap) / n);
+    lanes.forEach(function (lane, i) {
+        lane.style.top = i * (laneH + laneGap) + 'px';
+        lane.style.height = laneH + 'px';
+        lane.style.borderLeftWidth = Math.max(3, Math.round(6 * u)) + 'px';
+        var bw = Math.max(3, Math.round(6 * u)), lw = contentW - bw - 2, lh = laneH - 4;
+        var inset = Math.max(4, Math.round(8 * u));
+        var nameW = Math.floor(lw * (narrow ? .25 : .20));
+        var scoreW = Math.floor(lw * (narrow ? .25 : .16));
+        var name = lane.querySelector('.laneName'), score = lane.querySelector('.raceScore');
+        var route = lane.querySelector('.laneRoute'), runner = lane.querySelector('.runner'), icon = runner.querySelector('.avatar');
+        var nameFont = Math.max(narrow && !short ? 13 : 10, Math.min(34, Math.floor(22 * u), Math.floor(lh * .52)));
+        var scoreFont = Math.max(9, Math.min(38, Math.max(narrow && !short ? 13 : 9, Math.floor(24 * u)), Math.floor(lh * .52), Math.floor((scoreW - inset) / 5.8)));
+        name.style.left = inset + 'px'; name.style.width = Math.max(0, nameW - inset) + 'px'; name.style.fontSize = nameFont + 'px';
+        score.style.right = inset + 'px'; score.style.width = Math.max(0, scoreW - inset) + 'px'; score.style.fontSize = scoreFont + 'px';
+        var routeSpace = lw - nameW - scoreW;
+        var size = Math.max(6, Math.floor(Math.min(lh * .85, routeSpace * .28, 140)));
+        route.style.left = Math.ceil(nameW + size / 2 + 3) + 'px';
+        route.style.right = Math.ceil(scoreW + size / 2 + 3) + 'px';
+        runner.style.top = Math.max(0, Math.floor((lh - size) / 2)) + 'px';
+        runner.style.marginLeft = (-size / 2) + 'px';
+        icon.style.width = size + 'px'; icon.style.height = size + 'px';
     });
 }
 function showRace(now) {
@@ -911,8 +971,8 @@ function showRace(now) {
         var before = state.before[t.id];
         return '<div class="track" style="border-left:8px solid ' + t.color + '"><div class="laneName" title="' + esc(t.name) + '">' + esc(t.name) + '</div><div class="laneRoute"><div class="runner" id="runner' + t.id + '" style="left:' + (before / max * 100) + '%">' + avatar(t.avatar, 88) + '</div></div><b class="raceScore" id="raceScore' + t.id + '">' + before + ' pkt</b></div>';
     }).join('');
-    $('raceCaption').textContent = 'Skala wyścigu: od 0 do ' + max + ' punktów. Każda drużyna zachowuje swój tor.';
-    $('raceTime').textContent = 'Następna ' + (state.round >= config.rounds ? 'faza: finał' : 'runda') + ' za 4 s';
+    $('raceCaption').textContent = 'Skala: 0–' + max + ' pkt. Każda drużyna ma własny tor.';
+    $('raceTime').textContent = (state.round >= config.rounds ? 'Finał' : 'Następna runda') + ' za 4 s';
     showOverlay('raceOverlay');
     layoutRace();
 }
@@ -964,7 +1024,7 @@ else if (state.phase === 'review') {
 }
 else if (state.phase === 'race') {
     moveRace(e);
-    $('raceTime').textContent = "Nast\u0119pna ".concat(state.round >= config.rounds ? 'faza: finał' : 'runda', " za ").concat(Math.max(1, Math.ceil((state.duration - e) / 1000)), " s");
+    $('raceTime').textContent = (state.round >= config.rounds ? 'Finał' : 'Następna runda') + ' za ' + Math.max(1, Math.ceil((state.duration - e) / 1000)) + ' s';
     if (e >= state.duration) {
         nextRound();
     }
